@@ -1,0 +1,63 @@
+# ============================================================================
+# Agentic Credit Risk Simulation - Policy Registry
+# ============================================================================
+
+version: "1.0.0"
+last_updated: "2025-10-18"
+
+policies:
+  # Policy 1: Drift Detection
+  P1:
+    desc: "Drift quarantine"
+    type: "psi_threshold"
+    enabled: true
+    psi_threshold: 0.2
+    action: "quarantine"
+    description: |
+      Monitors Population Stability Index (PSI) to detect data drift.
+      If PSI > 0.2, all predictions are quarantined for review.
+      
+      PSI Scale:
+        < 0.1: No drift
+        0.1-0.2: Moderate drift
+        > 0.2: Significant drift → Quarantine
+  
+  # Policy 2: Bias Detection
+  P2:
+    desc: "Bias flag"
+    type: "shap_proxy"
+    enabled: true
+    shap_threshold: 0.05
+    protected: ["age", "job"]
+    action: "flag_for_review"
+    description: |
+      Detects if protected attributes (age, job) contribute too much
+      to predictions via SHAP values.
+      
+      If |SHAP(feature)| / |sum(SHAP)| > 0.05, flag for human review.
+      
+      Protected Attributes:
+        - age: Customer age
+        - job: Employment status
+  
+  # Policy 3: Explanation Requirement
+  P3:
+    desc: "Rejects need counterfactual"
+    type: "explanation_required"
+    enabled: true
+    applies_to: "reject"
+    min_features: 3
+    counterfactual_required: true
+    action: "block_if_missing"
+    description: |
+      Every rejection must include:
+        1. Top 3+ features that influenced the decision
+        2. Counterfactual: "What changes would flip the decision?"
+      
+      Regulatory: FCRA, ECOA adverse action requirements
+
+metadata:
+  owner: "compliance_team"
+  maintainer: "ml_ops_team"
+  last_review_date: "2025-10-18"
+  next_review_date: "2026-01-18"

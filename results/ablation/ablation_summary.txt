@@ -1,0 +1,13 @@
+AACP ABLATION STUDY SUMMARY
+======================================================================
+
+Ablation Impact:
+  Provenance → -100.0% evidence coverage
+  Compliance → -17.8 violations
+  FinOps → -100.0% cost
+
+Reproducibility (deterministic within ±0.1%):
+  full: PASS (CV=0.0000%)
+  no_provenance: PASS (CV=0.0000%)
+  no_compliance: PASS (CV=0.0000%)
+  no_finops: PASS (CV=0.0000%)
